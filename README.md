@@ -11,7 +11,7 @@
 
 
 **Author:** Kaeloree  
-**Mod Website and Forum:** <a href="http://www.spellholdstudios.net/ie/iylos">Iylos NPC</a>  
+**Mod Forum:** <a href="https://www.shsforums.net/forum/352-iylos/">Iylos NPC</a>  
 
 
 [Read the mod's readme](http://spellholdstudios.github.io/readmes/iylos_readme.html).
