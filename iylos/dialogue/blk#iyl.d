@@ -323,7 +323,7 @@ Range("Edwin",30)
 Global("LK#IylosEdwin","GLOBAL",0)
 ~
 THEN BLK#IYL IylosEdwin_1
-@116 DO ~SetGlobal("LK#IylosEdwin","GLOBAL",2)~
+@116 DO ~SetGlobal("LK#IylosEdwin","GLOBAL",1)~
 == BEDWIN25 @117
 == BLK#IYL  @118
 == BEDWIN25 @119
