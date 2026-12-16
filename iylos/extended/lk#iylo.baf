@@ -56,7 +56,7 @@ IF
     Global("LK#IylosJoinPending","GLOBAL",0)
 THEN
   RESPONSE #100
-    RealSetGlobalTimer("LK#IylosJoinDialogue","GLOBAL",60)
+    RealSetGlobalTimer("LK#IylosJoinDialogue","GLOBAL",30)
     SetGlobal("LK#IylosJoinPending","GLOBAL",1)
 END
 
