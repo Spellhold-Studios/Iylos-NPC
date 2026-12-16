@@ -9,7 +9,7 @@ APPEND LK#IYLJ
     SAY @0  = @1
     ++ @2 DO ~IncrementGlobal("LK#IylosTalks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_1
     ++ @3 DO ~IncrementGlobal("LK#IylosTalks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",-1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_2
-    ++ @4 DO ~IncrementGlobal("LK#IylosTalks","GLOBAL",1) SetGlobal("LK#IylosPCD1","GLOBAL",2)~ + PCD1_3
+    ++ @4 DO ~IncrementGlobal("LK#IylosTalks","GLOBAL",1) SetGlobal("LK#IylosPCD1","GLOBAL",2) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_3
     ++ @5 DO ~IncrementGlobal("LK#IylosTalks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",-1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_4
     ++ @6 DO ~IncrementGlobal("LK#IylosTalks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_5
   END
@@ -167,12 +167,12 @@ APPEND LK#IYLJ
 
   IF ~~ PCD1_412
     SAY @64
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   IF ~~ PCD1_413
     SAY @64
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
 
@@ -504,7 +504,7 @@ APPEND LK#IYLJ
 
   IF ~~ PCD3_1121
     SAY @76
-    IF ~~ EXIT
+    IF ~~ DO ~SetGlobal("LK#IylosDeclinedMeditation","GLOBAL",1) SetGlobal("LK#IylosTalks","GLOBAL",8) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ EXIT
   END
 
   IF ~~ PCD3_1122
@@ -514,7 +514,7 @@ APPEND LK#IYLJ
 
   IF ~~ PCD3_1123
     SAY @200
-    IF ~~ EXIT
+    IF ~~ DO ~SetGlobal("LK#IylosDeclinedMeditation","GLOBAL",1) SetGlobal("LK#IylosTalks","GLOBAL",8) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ EXIT
   END
 
 
@@ -603,7 +603,7 @@ APPEND LK#IYLJ
 
   IF ~~ PCD4_11311
     SAY @241
-    ++ @242 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PCD4_1
+    ++ @242 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
     ++ @243 + PCD4_11312
   END
 
@@ -630,14 +630,14 @@ APPEND LK#IYLJ
   IF ~~ PCD5_2
     SAY @255
     ++ @256 + PCD5_21
-    ++ @257 + PCD5_22
+    + ~Global("LK#IylosDeclinedMeditation","GLOBAL",0)~ + @257 + PCD5_22
     ++ @258 + PCD5_23
     ++ @259 + PCD5_21
   END
 
   IF ~~ PCD5_3
     SAY @260
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftGood","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftGood","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   IF ~~ PCD5_4
@@ -934,7 +934,7 @@ APPEND LK#IYLJ
     SAY @365
     ++ @366 DO ~IncrementGlobal("LK#IylosLastBhaalspawnDialogue","GLOBAL",1)~ + last_1
     ++ @367 DO ~IncrementGlobal("LK#IylosLastBhaalspawnDialogue","GLOBAL",1)~ + last_1
-    ++ @368 DO ~IncrementGlobal("LK#IylosLastBhaalspawnDialogue","GLOBAL",1) IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + last_1
+    ++ @368 DO ~IncrementGlobal("LK#IylosLastBhaalspawnDialogue","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + last_1
   END
 
   IF ~~ last_1
@@ -945,8 +945,8 @@ APPEND LK#IYLJ
   IF ~~ last_11
     SAY @371
     ++ @372 + last_111
-    ++ @373 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + last_111
-    ++ @374 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + last_112
+    ++ @373 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + last_111
+    ++ @374 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + last_112
   END
 
   IF ~~ last_111
@@ -958,7 +958,7 @@ APPEND LK#IYLJ
 
   IF ~~ last_112
     SAY @380
-    ++ @381 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + last_1121
+    ++ @381 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + last_1121
     ++ @382 + last_111
   END
 
@@ -979,7 +979,7 @@ APPEND LK#IYLJ
 
   IF ~~ last_1121
     SAY @386
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
 
@@ -990,10 +990,10 @@ APPEND LK#IYLJ
 // Pocket Plane
   IF WEIGHT #-2 ~Global("LK#IylosPP","GLOBAL",1)~ LK#Iylos_PocketPlane
     SAY @387
-    ++ @388 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1) IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~  + PP_1
+    ++ @388 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~  + PP_1
     ++ @389 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1)~ + PP_2
-    ++ @390 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1) IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + PP_3
-    ++ @391 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1) IncrementGlobal("BLK#IylosHappiness","GLOBAL",-2)~ + PP_4
+    ++ @390 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PP_3
+    ++ @391 DO ~IncrementGlobal("LK#IylosPP","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",-2)~ + PP_4
   END
 
   IF ~~ PP_1
@@ -1180,7 +1180,7 @@ APPEND ~LK#IYLJ~
 
   IF ~~ quite
     SAY @438
-    IF ~~ DO ~SetGlobal("LK#IylosJoinedParty","GLOBAL",0) LeaveParty() SetGlobal("LK#IylosLeftGood","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~SetGlobal("LK#IylosJoined","GLOBAL",0) LeaveParty() SetGlobal("LK#IylosLeftGood","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   IF ~~ stay
@@ -1196,16 +1196,16 @@ APPEND ~LK#IYLJ~
     + ~RandomNum(2,2)~ + @441 + whisper2
     ++ @442 + train1
     + ~RandomNum(2,1)~ + @443 + meditate1
-    + ~RandomNum(2,2)~ + @443 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + meditate2
-    + ~RandomNum(2,1)~ + @444 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + arm1
-    + ~RandomNum(2,2)~ + @444 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + arm2
-    + ~RandomNum(2,1)~ + @445 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + smile1
-    + ~RandomNum(2,2)~ + @445 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + smile2
-    + ~RandomNum(2,1)~ + @446 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + poke1
-    + ~RandomNum(2,2)~ + @446 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + poke2
-    + ~RandomNum(2,1)~ + @447 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + whack1
-    + ~RandomNum(2,2)~ + @447 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + whack2
-    + ~RandomNum(2,1)~ + @448 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + ear1
+    + ~RandomNum(2,2)~ + @443 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + meditate2
+    + ~RandomNum(2,1)~ + @444 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + arm1
+    + ~RandomNum(2,2)~ + @444 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + arm2
+    + ~RandomNum(2,1)~ + @445 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + smile1
+    + ~RandomNum(2,2)~ + @445 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + smile2
+    + ~RandomNum(2,1)~ + @446 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + poke1
+    + ~RandomNum(2,2)~ + @446 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + poke2
+    + ~RandomNum(2,1)~ + @447 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + whack1
+    + ~RandomNum(2,2)~ + @447 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + whack2
+    + ~RandomNum(2,1)~ + @448 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + ear1
     + ~RandomNum(2,2)~ + @448 + ear2
     + ~Global("LK#IylosApologise","GLOBAL",1)~ + @449 DO ~SetGlobal("LK#IylosApologise","GLOBAL",0)~ + apologise
     + ~RandomNum(2,1)~ + @450 + yousmile1
@@ -1216,7 +1216,7 @@ APPEND ~LK#IYLJ~
   IF ~~ question
     SAY @452
     + ~RandomNum(3,1) Global("LK#IylosClasses","GLOBAL",0)~                                                                                 + @453 DO ~SetGlobal("LK#IylosClasses","GLOBAL",1)~                                                                        + classes
-    + ~RandomNum(3,2) Global("LK#IylosGate","GLOBAL",0)~                                                                                    + @454 DO ~SetGlobal("LK#IylosClasses","GLOBAL",1)~                                                                        + gate
+    + ~RandomNum(3,2) Global("LK#IylosGate","GLOBAL",0)~                                                                                    + @454 DO ~SetGlobal("LK#IylosGate","GLOBAL",1)~                                                                        + gate
     + ~Global("LK#IylosCeaseDialogue","GLOBAL",0)~                                                                                          + @455 DO ~SetGlobal("LK#IylosCeaseDialogue","GLOBAL",1)~                                                                  + PID_Cease
     + ~Global("MetBal","GLOBAL",1) Global("LK#IylosKnowsBalthDialogue","GLOBAL",0)~                                                         + @456 DO ~SetGlobal("LK#IylosKnowsBalthDialogue","GLOBAL",1)~                                                             + PID_KnowsBalth
     + ~Global("MetBal","GLOBAL",0) Global("LK#IylosDoesn’tKnowBalthDialogue","GLOBAL",0)~                                                   + @457 DO ~SetGlobal("LK#IylosDoesn’tKnowBalthDialogue","GLOBAL",1)~                                                       + PID_WhoisBalth
@@ -1238,7 +1238,7 @@ APPEND ~LK#IYLJ~
     + ~RandomNum(3,3) Global("LK#IylosFlower","GLOBAL",0)~                                                                                  + @473 DO ~SetGlobal("LK#IylosFlower","GLOBAL",1)~                                                                         + flower
     + ~RandomNum(3,1) Global("LK#IylosTreat","GLOBAL",0)~                                                                                   + @474 DO ~SetGlobal("LK#IylosTreat","GLOBAL",1)~                                                                          + treat
     + ~RandomNum(3,2) Global("LK#IylosDale","GLOBAL",0)~                                                                                    + @475 DO ~SetGlobal("LK#IylosDale","GLOBAL",1)~                                                                           + dale
-    + ~Global("LK#IylosProudOfBeingBhaalspawn","GLOBAL",1) Global("LK#IylosProudOfBeingBhaalspawnDialogue","GLOBAL",0)~                     + @476 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1) SetGlobal("LK#IylosProudOfBeingBhaalspawnDialogue","GLOBAL",1)~ + PID_Bhaal
+    + ~Global("LK#IylosProudOfBeingBhaalspawn","GLOBAL",1) Global("LK#IylosProudOfBeingBhaalspawnDialogue","GLOBAL",0)~                     + @476 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1) SetGlobal("LK#IylosProudOfBeingBhaalspawnDialogue","GLOBAL",1)~ + PID_Bhaal
     + ~RandomNum(3,3) Global("LK#IylosColour","GLOBAL",0)~                                                                                  + @477 DO ~SetGlobal("LK#IylosColour","GLOBAL",1)~                                                                         + colour
     + ~RandomNum(3,1) Global("LK#IylosScent","GLOBAL",0)~                                                                                   + @478 DO ~SetGlobal("LK#IylosScent","GLOBAL",1)~                                                                          + scent
     + ~Global("LK#IylosDrowDialogue","GLOBAL",1) Global("LK#IylosTeachMeDrow","GLOBAL",0) GlobalGT("LK#IylosHappiness","GLOBAL",5)~         + @479 DO ~SetGlobal("LK#IylosTeachMeDrow","GLOBAL",1) IncrementGlobal("LK#IylosTeachMeDrowCounter","GLOBAL",1)~           + PID_TeachDrow
@@ -1288,7 +1288,7 @@ APPEND ~LK#IYLJ~
 
   IF ~~ observe2
     SAY @511
-    ++ @512 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + observe2_1
+    ++ @512 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + observe2_1
     ++ @513 + observe2_2
     ++ @514 EXIT
   END
@@ -1329,7 +1329,7 @@ APPEND ~LK#IYLJ~
     SAY @525 = @526
     ++ @527 + arm2_1
     ++ @528 + arm2_2
-    ++ @529 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + arm2_3
+    ++ @529 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + arm2_3
   END
 
   IF ~~ arm2_1
@@ -1365,9 +1365,9 @@ APPEND ~LK#IYLJ~
 
   IF ~~ yousmile2
     SAY @536
-    ++ @537 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @538 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @539 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ EXIT
+    ++ @537 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @538 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @539 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
   END
 
   IF ~~ poke1
@@ -1379,7 +1379,7 @@ APPEND ~LK#IYLJ~
     SAY @542 = @543
     ++ @544 + poke2_1
     ++ @545 + poke2_2
-    ++ @546 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + poke2_3
+    ++ @546 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + poke2_3
   END
 
   IF ~~ poke2_1
@@ -1389,9 +1389,9 @@ APPEND ~LK#IYLJ~
 
   IF ~~ poke2_2
     SAY @547
-    ++ @548 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + poke2_21
-    ++ @549 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + poke2_21
-    ++ @550 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + poke2_22
+    ++ @548 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + poke2_21
+    ++ @549 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + poke2_21
+    ++ @550 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + poke2_22
   END
 
   IF ~~ poke2_3
@@ -1411,8 +1411,8 @@ APPEND ~LK#IYLJ~
 
   IF ~~ whack1
     SAY @554 = @555
-    ++ @556 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + whack1_1
-    ++ @557 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + whack1_1
+    ++ @556 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + whack1_1
+    ++ @557 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + whack1_1
     ++ @558 + whack1_2
     ++ @559 + whack1_3
   END
@@ -1455,7 +1455,7 @@ APPEND ~LK#IYLJ~
   IF ~~ ear2
     SAY @574 = @575
     ++ @576 + ear2_1
-    ++ @577 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + ear2_2
+    ++ @577 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + ear2_2
     ++ @578 + ear2_2
   END
 
@@ -1471,7 +1471,7 @@ APPEND ~LK#IYLJ~
 
   IF ~~ apologise
     SAY @581
-    IF ~~ DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ EXIT
+    IF ~~ DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ EXIT
   END
 
   // Questions
@@ -1508,9 +1508,9 @@ APPEND ~LK#IYLJ~
   IF ~~ kill
     SAY @590
     ++ @591 + kill_1
-    ++ @592 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + kill_2
-    ++ @593 DO  ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-2)~ + kill_2
-    ++ @594 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + kill_2
+    ++ @592 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + kill_2
+    ++ @593 DO  ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-2)~ + kill_2
+    ++ @594 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + kill_2
     ++ @595 + kill_3
   END
 
@@ -1541,8 +1541,8 @@ APPEND ~LK#IYLJ~
 
   IF ~~ flower
     SAY @602
-    ++ @603 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + flower_1
-    ++ @604 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + flower_2
+    ++ @603 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + flower_1
+    ++ @604 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + flower_2
     ++ @605 EXIT
   END
 
@@ -1558,7 +1558,7 @@ APPEND ~LK#IYLJ~
 
   IF ~~ treat
     SAY @608
-    ++ @609 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~ + treat_1
+    ++ @609 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + treat_1
     ++ @610 + treat_1
   END
 
@@ -1640,23 +1640,23 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Med
     SAY @631
-    ++ @233 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Med_1
+    ++ @233 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Med_1
     ++ @632 + PID_Med_2
-    ++ @633 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Med_3
+    ++ @633 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Med_3
   END
 
   IF ~~ PID_Sorry
     SAY @634
     ++ @635 + PID_Sorry_1
-    ++ @636 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Sorry_1
+    ++ @636 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Sorry_1
     ++ @637 + PID_Sorry_1
     ++ @638 + PID_Sorry_1
   END
 
   IF ~~ PID_PPlane
     SAY @639
-    ++ @640DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_PPlane_1
-    ++ @641 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_PPlane_2
+    ++ @640DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_PPlane_1
+    ++ @641 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_PPlane_2
     ++ @642 + PID_PPlane_2
     ++ @643 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_PPlane_3
   END
@@ -1674,7 +1674,7 @@ APPEND ~LK#IYLJ~
   IF ~~ PID_Med_2
     SAY @646
     ++ @647 + PID_Med_21
-    ++ @648 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Med_22
+    ++ @648 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Med_22
   END
 
   IF ~~ PID_Med_3
@@ -1695,9 +1695,9 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_PPlane_2
     SAY @654
-    ++ @655 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_PPlane_21
+    ++ @655 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_PPlane_21
     ++ @656 + PID_PPlane_21
-    ++ @657 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_PPlane_22
+    ++ @657 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_PPlane_22
     ++ @658 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_PPlane_21
   END
 
@@ -1794,7 +1794,7 @@ APPEND ~LK#IYLJ~
   IF ~~ PID_Cease
     SAY @685 
     ++ @686 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Cease_1
-    ++ @687 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Cease_1
+    ++ @687 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Cease_1
     ++ @688 + PID_Cease_2
     ++ @689 + PID_Cease_3
     ++ @690 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-5)~ + PID_Cease_4
@@ -1820,7 +1820,7 @@ APPEND ~LK#IYLJ~
     SAY @700
     ++ @701 + PID_Cease_31
     ++ @702 + PID_Cease_14
-    ++ @703 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Cease_31
+    ++ @703 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Cease_31
     ++ @704 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-2)~ + PID_Cease_14
   END
 
@@ -1853,7 +1853,7 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Cease_14
     SAY @719
-    ++ @720 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ + PID_Cease_121
+    ++ @720 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ + PID_Cease_121
     ++ @721 + PID_Cease_121
     + ~CheckStatGT([PC],12,WIS)~ + @722 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-3)~ + PID_Cease_122
     ++ @723 + PID_Cease_123
@@ -1896,14 +1896,14 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Cease_131
     SAY @731
-    IF ~~ DO ~LeaveParty() SetGlobal("IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   // PID 2--Balthazar
   IF ~~ PID_KnowsBalth
     SAY @732 
-    ++ @733 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",4)~ + PID_KnowsBalth_1
-    ++ @734 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ + PID_KnowsBalth_2
+    ++ @733 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",4)~ + PID_KnowsBalth_1
+    ++ @734 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ + PID_KnowsBalth_2
     ++ @735 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-3)~ + PID_KnowsBalth_3
     ++ @736 EXIT
   END
@@ -1912,13 +1912,13 @@ APPEND ~LK#IYLJ~
     SAY @737
     ++ @738 + PID_KnowsBalth_11
     ++ @238 EXIT
-    ++ @739 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_KnowsBalth_12
+    ++ @739 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_KnowsBalth_12
     ++ @143 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ EXIT
   END
 
   IF ~~ PID_KnowsBalth_2
     SAY @740
-    ++ @741 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
+    ++ @741 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
     ++ @742 + PID_KnowsBalth_21
     ++ @743 + PID_KnowsBalth_22
   END
@@ -1930,14 +1930,14 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_KnowsBalth_11
     SAY @745
-    ++ @746 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @747 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
+    ++ @746 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @747 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
     ++ @748 EXIT
   END
 
   IF ~~ PID_KnowsBalth_12
     SAY @749
-    ++ @741 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
+    ++ @741 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
     ++ @742 + PID_KnowsBalth_21
     ++ @743 + PID_KnowsBalth_22
   END
@@ -1960,7 +1960,7 @@ APPEND ~LK#IYLJ~
   // PID 3--Amkethran
   IF ~~ PID_Amk
     SAY @752
-    ++ @753 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_1
+    ++ @753 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_1
     ++ @754 + PID_Amk_2
     ++ @755 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_3
     ++ @756 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_2
@@ -1981,16 +1981,16 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Amk_3
     SAY @762
-    ++ @763 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_31
+    ++ @763 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_31
     ++ @764 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_32
-    ++ @765 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_33
-    ++ @766 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_34
+    ++ @765 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_33
+    ++ @766 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_34
   END
 
   IF ~~ PID_Amk_21
     SAY @767
-    ++ @768 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_211
-    ++ @769 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_212
+    ++ @768 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_211
+    ++ @769 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_212
     ++ @770 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_213
     ++ @771 + PID_Amk_213
   END
@@ -2008,20 +2008,20 @@ APPEND ~LK#IYLJ~
   IF ~~ PID_Amk_31
     SAY @774
     ++ @775 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_311
-    ++ @776 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_312
-    ++ @777 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ + PID_Amk_313
+    ++ @776 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_312
+    ++ @777 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ + PID_Amk_313
   END
 
   IF ~~ PID_Amk_32
     SAY @778
     ++ @779 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_321
-    ++ @780 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_322
+    ++ @780 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_322
     ++ @781 + PID_Amk_323
   END
 
   IF ~~ PID_Amk_33
     SAY @782
-    ++ @783 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_331
+    ++ @783 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk_331
     ++ @784 + PID_Amk_332
     ++ @785 + PID_Amk_333
   END
@@ -2106,11 +2106,11 @@ APPEND ~LK#IYLJ~
   // PID 3--Amkethran (good path)
   IF ~~ PID_Amk2
     SAY ~I was raised in Amkethran, yes.  What was it that you wanted to know, <CHARNAME>?~ [ LK#I104 ]
-    ++ @753 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_1
+    ++ @753 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_1
     ++ @754 + PID_Amk2_2
-    ++ @755 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_3
-    ++ @756 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_2
-    ++ @757 + PID_Amk2_2
+    ++ @755 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_3
+    ++ @756 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_4
+    ++ @757 + PID_Amk2_5
   END
 
   IF ~~ PID_Amk2_1
@@ -2120,24 +2120,24 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Amk2_2
     SAY @803
-    ++ @804 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_21
-    ++ @805 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_21
-    ++ @806 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_22
+    ++ @804 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_21
+    ++ @805 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_21
+    ++ @806 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_22
   END
 
   IF ~~ PID_Amk2_3
     SAY @807
     ++ @763 + PID_Amk2_31
     ++ @764 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_32
-    ++ @765 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_33
-    ++ @766 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_34
+    ++ @765 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_33
+    ++ @766 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_34
   END
 
   IF ~~ PID_Amk2_4
     SAY @808 = @809 = @810
-    + ~Global("MetBal","GLOBAL",1)~ + @811 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_41
-    + ~!Global("MetBal","GLOBAL",1)~ + @812 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_42
-    ++ @813 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ + PID_Amk2_43
+    + ~Global("MetBal","GLOBAL",1)~ + @811 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_41
+    + ~!Global("MetBal","GLOBAL",1)~ + @812 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_42
+    ++ @813 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ + PID_Amk2_43
     ++ @814 + PID_Amk2_44
   END
 
@@ -2148,44 +2148,44 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Amk2_21
     SAY @816
-    ++ @817 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_211
-    ++ @818 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_212
-    ++ @819 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_213
-    ++ @820 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_214
+    ++ @817 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_211
+    ++ @818 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_212
+    ++ @819 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_213
+    ++ @820 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_214
   END
 
   IF ~~ PID_Amk2_22
     SAY @821
     ++ @822 + PID_Amk2_221
     ++ @823 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_222
-    ++ @824 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_223
+    ++ @824 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_223
   END
 
   IF ~~ PID_Amk2_31
     SAY @825
-    ++ @775 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_311
-    ++ @776 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_312
-    ++ @777 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ + PID_Amk_313
+    ++ @775 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_311
+    ++ @776 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_312
+    ++ @777 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ + PID_Amk2_313
   END
 
   IF ~~ PID_Amk2_32
     SAY @778
-    ++ @779 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk_321
-    ++ @780 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk_322
-    ++ @781 + PID_Amk_323
+    ++ @779 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_321
+    ++ @780 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_322
+    ++ @781 + PID_Amk2_323
   END
 
   IF ~~ PID_Amk2_33
     SAY @826
-    ++ @783 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_331
+    ++ @783 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_331
     ++ @827 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Amk2_332
   END
 
   IF ~~ PID_Amk2_34
     SAY @828 = @829 = @830 = @831
-    + ~Global("MetBal","GLOBAL",1)~ + @811 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_41
-    + ~!Global("MetBal","GLOBAL",1)~ + @812 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_42
-    ++ @813 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",2)~ + PID_Amk2_43
+    + ~Global("MetBal","GLOBAL",1)~ + @811 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_41
+    + ~!Global("MetBal","GLOBAL",1)~ + @812 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_42
+    ++ @813 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",2)~ + PID_Amk2_43
     ++ @814 + PID_Amk2_44
   END
 
@@ -2226,8 +2226,8 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Amk2_214
     SAY @838
-    ++ @839 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @840 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
+    ++ @839 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @840 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
     ++ @841 EXIT
   END
 
@@ -2238,9 +2238,9 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Amk2_222
     SAY @843
-    ++ @844 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
+    ++ @844 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
     ++ @845 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ EXIT
-    ++ @846 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Amk2_2221
+    ++ @846 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Amk2_2221
   END
 
   IF ~~ PID_Amk2_223
@@ -2298,7 +2298,7 @@ APPEND ~LK#IYLJ~
     SAY @854  = @855
     ++ @856 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Anau_1
     ++ @857 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Anau_2
-    ++ @858 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_3
+    ++ @858 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_3
   END
 
   IF ~~ PID_Anau_1
@@ -2313,30 +2313,30 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Anau_3
     SAY @861 = @862 = @863
-    ++ @864 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_31
-    ++ @865 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_32
-    ++ @866 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_33
+    ++ @864 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_31
+    ++ @865 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_32
+    ++ @866 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_33
   END
 
   IF ~~ PID_Anau_31
     SAY @867
     ++ @868 + PID_Anau_311
     ++ @869 + PID_Anau_312
-    ++ @870 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_313
+    ++ @870 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_313
   END
 
   IF ~~ PID_Anau_32
     SAY @871
     ++ @872 + PID_Anau_321
-    ++ @873 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_322
+    ++ @873 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_322
     ++ @874 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Anau_323
   END
 
   IF ~~ PID_Anau_33
     SAY @875
-    ++ @876 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_331
+    ++ @876 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_331
     ++ @877 + PID_Anau_332
-    ++ @878 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Anau_333
+    ++ @878 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Anau_333
   END
 
   IF ~~ PID_Anau_311
@@ -2394,15 +2394,15 @@ APPEND ~LK#IYLJ~
   // PID 5--Drow
   IF ~~ PID_Drow
     SAY @891 
-    ++ @892 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Drow_1
+    ++ @892 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Drow_1
     ++ @94 + PID_Drow_1
-    ++ @893 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Drow_2
+    ++ @893 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Drow_2
   END
 
   IF ~~ PID_Drow_1
     SAY @894
     ++ @895 + PID_Drow_11
-    ++ @896 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Drow_11
+    ++ @896 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Drow_11
     ++ @897 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Drow_2
   END
 
@@ -2426,9 +2426,9 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Nyalee_1
     SAY @904 = @905 = @906 = @907 = @908 = @909
-    ++ @910 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_11
+    ++ @910 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_11
     ++ @911 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + PID_Nyalee_12
-    ++ @912 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_13
+    ++ @912 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_13
   END
 
   IF ~~ PID_Nyalee_2
@@ -2438,23 +2438,23 @@ APPEND ~LK#IYLJ~
 
   IF ~~ PID_Nyalee_11
     SAY @914
-    ++ @915 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @916 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_111
-    ++ @917 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_112
+    ++ @915 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @916 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_111
+    ++ @917 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_112
   END
 
   IF ~~ PID_Nyalee_12
     SAY @918
-    ++ @915 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @916 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_111
-    ++ @917 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_112
+    ++ @915 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @916 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_111
+    ++ @917 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_112
   END
 
   IF ~~ PID_Nyalee_13
     SAY @919
-    ++ @915 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ EXIT
-    ++ @916 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_111
-    ++ @917 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~ + PID_Nyalee_112
+    ++ @915 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ EXIT
+    ++ @916 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_111
+    ++ @917 DO ~IncrementGlobal("LK#IylosPIDPending","GLOBAL",1)~ + PID_Nyalee_112
   END
 
   IF ~~ PID_Nyalee_111

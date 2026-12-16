@@ -1,21 +1,70 @@
+// Only positive PID rewards use this allowance. Process them before friendship checks.
+IF
+    InParty(Myself)
+    GlobalsGT("Chapter","LK#IylosPIDChapter")
+THEN
+  RESPONSE #100
+    SetGlobal("LK#IylosPIDGain","GLOBAL",0)
+    SetGlobal("LK#IylosPIDChapter","GLOBAL",0)
+    AddGlobals("LK#IylosPIDChapter","Chapter")
+END
+
+// Award the largest amount that fits, discarding any excess.
+IF
+    GlobalGT("LK#IylosPIDPending","GLOBAL",2)
+    GlobalLT("LK#IylosPIDGain","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("LK#IylosHappiness","GLOBAL",3)
+    IncrementGlobal("LK#IylosPIDGain","GLOBAL",3)
+    SetGlobal("LK#IylosPIDPending","GLOBAL",0)
+END
+
+IF
+    GlobalGT("LK#IylosPIDPending","GLOBAL",1)
+    GlobalLT("LK#IylosPIDGain","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("LK#IylosHappiness","GLOBAL",2)
+    IncrementGlobal("LK#IylosPIDGain","GLOBAL",2)
+    SetGlobal("LK#IylosPIDPending","GLOBAL",0)
+END
+
+IF
+    GlobalGT("LK#IylosPIDPending","GLOBAL",0)
+    GlobalLT("LK#IylosPIDGain","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("LK#IylosHappiness","GLOBAL",1)
+    IncrementGlobal("LK#IylosPIDGain","GLOBAL",1)
+    SetGlobal("LK#IylosPIDPending","GLOBAL",0)
+END
+
+IF
+    GlobalGT("LK#IylosPIDPending","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("LK#IylosPIDPending","GLOBAL",0)
+END
+
 // -------------------------------------
 // Initial Meeting
 // -------------------------------------
 IF
     See(Player1)
     NumTimesTalkedTo(0)
-    Global("LK#IylosJoinDialogue","GLOBAL",0)
+    Global("LK#IylosJoinPending","GLOBAL",0)
 THEN
   RESPONSE #100
     RealSetGlobalTimer("LK#IylosJoinDialogue","GLOBAL",60)
-    SetGlobal("LK#IylosJoinDialogue","GLOBAL",1)
+    SetGlobal("LK#IylosJoinPending","GLOBAL",1)
 END
 
 IF
     RealGlobalTimerExpired("LK#IylosJoinDialogue","GLOBAL")
     See(Player1)
     NumTimesTalkedTo(0)
-    Global("LK#IylosJoinDialogue","GLOBAL",1)
+    Global("LK#IylosJoinPending","GLOBAL",1)
 THEN
   RESPONSE #100
     PlaySong(0)
@@ -152,7 +201,7 @@ IF
     CombatCounter(0)
     !See([ENEMY])
     Global("LK#IylosFriendshipCheck","GLOBAL",0)
-    GlobalGT("LK#IylosHappiness","GLOBAL",2)
+    GlobalGT("LK#IylosHappiness","GLOBAL",3)
     Global("LK#IylosTalks","GLOBAL",4)
 THEN
   RESPONSE #100
@@ -196,7 +245,7 @@ IF
     CombatCounter(0)
     !See([ENEMY])
     Global("LK#IylosFriendshipCheck","GLOBAL",0)
-    GlobalLT("LK#IylosHappiness","GLOBAL",3)
+    GlobalLT("LK#IylosHappiness","GLOBAL",4)
     Global("LK#IylosTalks","GLOBAL",4)
 THEN
   RESPONSE #100
@@ -240,6 +289,26 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
+
+// After distrust, leave the friendship path open until the PC earns Iylos' trust.
+IF
+    Global("LK#IylosFriendship","GLOBAL",3)
+    Global("LK#IylosDislikeTalks","GLOBAL",2)
+    Global("LK#IylosTalks","GLOBAL",4)
+    GlobalGT("LK#IylosHappiness","GLOBAL",3)
+    RealGlobalTimerExpired("LK#IylosDislikeTalksTimer","GLOBAL")
+    !AreaType(DUNGEON)
+    !StateCheck(Player1,CD_STATE_NOTVALID)
+    !StateCheck("Iylos",CD_STATE_NOTVALID)
+    InParty("Iylos")
+    See(Player1)
+    CombatCounter(0)
+    !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("LK#IylosFriendship","GLOBAL",2)
+    SetGlobal("LK#IylosTalks","GLOBAL",5)
+END
 
 // -------------------------------------
 //  Friendship dialogues, sequential (4)
@@ -376,7 +445,7 @@ END
 
 IF
     Global("LK#IylosWhatCheck","GLOBAL",1)
-    GlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
     OR(2)
       Dead("Abazigal1")
       Dead("Sendai")
@@ -394,7 +463,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
     !AreaType(DUNGEON)
     !StateCheck(Player1,CD_STATE_NOTVALID)
     !StateCheck("Iylos",CD_STATE_NOTVALID)
@@ -428,7 +497,7 @@ END
 
 IF
     Global("LK#IylosBothCheck","GLOBAL",1)
-    GlobalTimerExpired("LK#IylosBothTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosBothTimer","GLOBAL")
     Dead("Abazigal1")
     Dead("Sendai")
     InParty("Iylos")
@@ -442,7 +511,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosBothTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosBothTimer","GLOBAL")
     Dead("Abazigal1")
     Dead("Sendai")
     InParty("Iylos")
@@ -680,7 +749,7 @@ THEN
 END
     
 IF 
-    GlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
     !StateCheck("Iylos",CD_STATE_NOTVALID)
     InParty("Iylos")
     !Dead("Iylos")
@@ -693,7 +762,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
     !StateCheck("Iylos",CD_STATE_NOTVALID)
     InParty("Iylos")
     !Dead("Iylos")
@@ -784,7 +853,7 @@ THEN
 END
     
 IF 
-    GlobalTimerExpired("LK#IylosWatchers1Timer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWatchers1Timer","GLOBAL")
     InParty("Iylos")
     !Dead("Iylos")
     AreaCheck("AR3000")
@@ -830,7 +899,7 @@ IF
     !Dead("Iylos")
     AreaCheck("AR3000")
     Global("LK#IylosWatchers6","GLOBAL",1)
-    GlobalTimerExpired("LK#IylosWatchers6Timer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWatchers6Timer","GLOBAL")
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)

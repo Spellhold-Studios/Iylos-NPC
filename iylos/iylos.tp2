@@ -8,6 +8,22 @@ README ~iylos/iylos_readme.html~
 ASK_EVERY_COMPONENT
 
 ALWAYS
+  // Dialogue resolves IYLOS_TIMER at runtime. The installed BCS already holds seconds.
+  DEFINE_ACTION_FUNCTION lk_iylos_interval INT_VAR seconds = 3600 BEGIN
+    COPY_EXISTING ~gtimes.ids~ ~override~
+      REPLACE_TEXTUALLY ~^.+[ %TAB%]\(IYLOS_TIMER[ %TAB%%LNL%%MNL%%WNL%]+\)~ ~%seconds% \1~
+    BUT_ONLY
+    OUTER_SPRINT timer_name ~LK#IylosTalksTimer~
+    ACTION_IF MOD_IS_INSTALLED ~iylos.tp2~ 1 BEGIN
+      OUTER_SPRINT timer_name ~LK#IylosDislikeTalksTimer~
+    END
+    COPY_EXISTING ~lk#iylo.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        REPLACE_TEXTUALLY ~RealSetGlobalTimer("%timer_name%","GLOBAL",[^)]+)~ ~RealSetGlobalTimer("%timer_name%","GLOBAL",%seconds%)~
+      END
+    BUT_ONLY
+  END
+
 
   ACTION_IF NOT VARIABLE_IS_SET bg2_chapter THEN BEGIN // check to make this happen only once per install
 
@@ -73,7 +89,8 @@ BEGIN @1 LABEL lk#-Iylos-Main
 
 /* Ascension component "Ascension main component: rewritten Chapter 10" - DESIGNATED 0 */
     ACTION_IF MOD_IS_INSTALLED ~Ascension.tp2~ 0 BEGIN
-      ACTION_IF GAME_IS ~bgt tob~ THEN BEGIN
+      // Ascension 2.1+ uses its own lang folder on EE as well.
+      ACTION_IF GAME_IS ~bgt tob~ OR NOT DIRECTORY_EXISTS ~weidu_external/lang/ascension~ THEN BEGIN
       // Get state for IRENIC2 %iylos_irenic2% 
 /* @456 = ~So my ungrateful sister, you finally stand by my side. I shall deal with your treachery afterwards. As for you, <CHARNAME>, Melissan has granted me the power to rip the divinity from your body. The first thing I shall feel in an eon shall be pleasure as I watch your corpse turn to dust.~ */
         OUTER_SET iylos_irenic2 = STATE_WHICH_SAYS 456 IN ~ascension/lang/%s/iren_bodhi.tra~ FROM ~IRENIC2~
@@ -95,7 +112,8 @@ BEGIN @1 LABEL lk#-Iylos-Main
 
 /* Ascension component "Redeemable Balthazar" - DESIGNATED 10 */
     ACTION_IF MOD_IS_INSTALLED ~Ascension.tp2~ 10 BEGIN
-      ACTION_IF GAME_IS ~bgt tob~ THEN BEGIN
+      // Ascension 2.1+ uses its own lang folder on EE as well.
+      ACTION_IF GAME_IS ~bgt tob~ OR NOT DIRECTORY_EXISTS ~weidu_external/lang/ascension~ THEN BEGIN
       // Get state for BALTH2 %iylos_balth2_2% 
 /* @1011 = ~And there is nothing that I ever wanted more. I choose to become a mortal gladly, and with all my heart. To walk the earth without that dark burden twisting my soul... I... I cannot even imagine...~ */
         OUTER_SET iylos_balth2_2 = STATE_WHICH_SAYS 1011 IN ~ascension/lang/%s/balth_finsol.tra~ FROM ~BALTH2~
@@ -104,7 +122,7 @@ BEGIN @1 LABEL lk#-Iylos-Main
 /* @1011 = ~And there is nothing that I ever wanted more. I choose to become a mortal gladly, and with all my heart. To walk the earth without that dark burden twisting my soul... I... I cannot even imagine...~ */
         OUTER_SET iylos_balth2_2 = STATE_WHICH_SAYS 1011 IN ~weidu_external/lang/ascension/%s/balth_finsol.tra~ FROM ~BALTH2~
       END 
-      COMPILE EVALUATE_BUFFER ~iylos/dialogue/crossmod/ascension_10.d~
+      COMPILE EVALUATE_BUFFER ~iylos/dialogue/crossmod/ascension_10.d~ USING ~iylos/translations/%LANGUAGE%/ascension.tra~
     END
     
     
@@ -294,46 +312,31 @@ BEGIN @77 LABEL lk#-Iylos-ExtendedContent
 BEGIN @79 LABEL lk#-Iylos-Talk-Timer-15
   REQUIRE_COMPONENT ~iylos.tp2~             ~0~ @80
   SUBCOMPONENT @81
-    COPY_EXISTING ~gtimes.ids~ ~override/gtimes.ids~
-//      REPLACE_TEXTUALLY ~3600 IYLOS_TIMER~ ~900 IYLOS_TIMER~
-    REPLACE_TEXTUALLY ~^.+[ %TAB%]\(IYLOS_TIMER[ %TAB%%LNL%%MNL%%WNL%]+\)~ ~900 \1~
-      BUT_ONLY
+    LAF lk_iylos_interval INT_VAR seconds = 900 END
 
 // 20 minutes
 BEGIN @82 LABEL lk#-Iylos-Talk-Timer-20
   REQUIRE_COMPONENT ~iylos.tp2~             ~0~ @80
   SUBCOMPONENT @81
-    COPY_EXISTING ~gtimes.ids~ ~override/gtimes.ids~
-//      REPLACE_TEXTUALLY ~3600 IYLOS_TIMER~ ~1200 IYLOS_TIMER~
-    REPLACE_TEXTUALLY ~^.+[ %TAB%]\(IYLOS_TIMER[ %TAB%%LNL%%MNL%%WNL%]+\)~ ~1200 \1~
-      BUT_ONLY
+    LAF lk_iylos_interval INT_VAR seconds = 1200 END
 
 // 30 minutes
 BEGIN @83 LABEL lk#-Iylos-Talk-Timer-30
   REQUIRE_COMPONENT ~iylos.tp2~             ~0~ @80
   SUBCOMPONENT @81
-    COPY_EXISTING ~gtimes.ids~ ~override/gtimes.ids~
-//      REPLACE_TEXTUALLY ~3600 IYLOS_TIMER~ ~1800 IYLOS_TIMER~
-    REPLACE_TEXTUALLY ~^.+[ %TAB%]\(IYLOS_TIMER[ %TAB%%LNL%%MNL%%WNL%]+\)~ ~1800 \1~
-      BUT_ONLY
+    LAF lk_iylos_interval INT_VAR seconds = 1800 END
 
 // 45 minutes
 BEGIN @84 LABEL lk#-Iylos-Talk-Timer-45
   REQUIRE_COMPONENT ~iylos.tp2~             ~0~ @80
   SUBCOMPONENT @81
-    COPY_EXISTING ~gtimes.ids~ ~override/gtimes.ids~
-//      REPLACE_TEXTUALLY ~3600 IYLOS_TIMER~ ~2700 IYLOS_TIMER~
-    REPLACE_TEXTUALLY ~^.+[ %TAB%]\(IYLOS_TIMER[ %TAB%%LNL%%MNL%%WNL%]+\)~ ~2700 \1~
-      BUT_ONLY
+    LAF lk_iylos_interval INT_VAR seconds = 2700 END
 
 // 60 minutes
 BEGIN @85 LABEL lk#-Iylos-Talk-Timer-60
   REQUIRE_COMPONENT ~iylos.tp2~             ~0~ @80
   SUBCOMPONENT @81
-    COPY_EXISTING ~gtimes.ids~ ~override/gtimes.ids~
-//      REPLACE_TEXTUALLY ~3600 IYLOS_TIMER~ ~3600 IYLOS_TIMER~
-    REPLACE_TEXTUALLY ~^.+[ %TAB%]\(IYLOS_TIMER[ %TAB%%LNL%%MNL%%WNL%]+\)~ ~3600 \1~
-      BUT_ONLY
+    LAF lk_iylos_interval INT_VAR seconds = 3600 END
 
 // --------------------------------------------
 // Alternate Iylos portrait by Ilmatar
