@@ -1,8 +1,12 @@
+// The extended script initializes Friendship to 1. Main-only uses 0 and keeps the original threshold.
 IF
     Global("StartEndBios","AR6200",1)
     InParty("Iylos")
     Global("LK#IylosBio","GLOBAL",0)
     GlobalGT("LK#IylosHappiness","GLOBAL",4)
+    OR(2)
+      Global("LK#IylosFriendship","GLOBAL",0)
+      GlobalGT("LK#IylosHappiness","GLOBAL",6)
     Global("PlayerChoseEssence","GLOBAL",0)
 THEN
   RESPONSE #100
@@ -15,6 +19,9 @@ IF
     InParty("Iylos")
     Global("LK#IylosBio","GLOBAL",0)
     GlobalGT("LK#IylosHappiness","GLOBAL",4)
+    OR(2)
+      Global("LK#IylosFriendship","GLOBAL",0)
+      GlobalGT("LK#IylosHappiness","GLOBAL",6)
     Global("PlayerChoseEssence","GLOBAL",1)
 THEN
   RESPONSE #100
@@ -27,7 +34,10 @@ IF
     Global("StartEndBios","AR6200",1)
     InParty("Iylos")
     Global("LK#IylosBio","GLOBAL",0)
-    GlobalLT("LK#IylosHappiness","GLOBAL",5)
+    GlobalLT("LK#IylosHappiness","GLOBAL",7)
+    OR(2)
+      GlobalLT("LK#IylosHappiness","GLOBAL",5)
+      !Global("LK#IylosFriendship","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("LK#IylosBio","GLOBAL",1)

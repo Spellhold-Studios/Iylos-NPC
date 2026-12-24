@@ -1,11 +1,11 @@
-![Latest Release](https://img.shields.io/github/v/release/SpellholdStudios/Iylos_NPC?include_prereleases&color=darkred)<a name="top" id="top"> </a>
+![Latest Release](https://img.shields.io/github/v/release/Spellhold-Studios/Iylos-NPC?include_prereleases&color=darkred)<a name="top" id="top"> </a>
 ![Platform](https://img.shields.io/static/v1?label=platform&message=windows%20%7C%20Mac%20%7C%20linux&color=informational)
 ![Language](https://img.shields.io/static/v1?label=language&message=English&color=limegreen)
 
 
 <div align="center"><h1>Iylos NPC</h1>
 
-<h3>A Spellhold Studios mod for Baldur's Gate II (BGII, BGT, BGII:EE, and EET)<h3>
+<h3>A Spellhold Studios mod for Baldur's Gate II (BGII, BGT, BGII:EE, and EET)</h3>
 
 </div><br />
 

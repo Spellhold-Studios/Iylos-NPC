@@ -95,7 +95,7 @@
 @94   = ~And so another powerful Bhaalspawn falls by your hand, <CHARNAME>.  What do you now intend to do?~ [lk#i164]
 @95   = ~Follow what the Solar told me...kill the other Bhaalspawn, that I may achieve my destiny.~
 @96   = ~I intend to take my rightful place as <PRO_LADYLORD> of Murder.~
-@97   = ~Whatever I need to to stop this war.~
+@97   = ~Whatever I need to do to stop this war.~
 @98   = ~Well, I was thinking we could rest a bit, and then maybe have something to eat...~
 @99   = ~The Solar?~
 @100  = ~Yes.  I have a celestial being who visits me in my dreams, advising me of the best course of action.  She--or maybe he, I'm not sure--can be really quite aggravating when he...uh, they set their mind to it.~
@@ -113,7 +113,7 @@
 @112  = ~Then I will support you.  But I would advise caution--the Five are not to be trifled with.  You may have killed 3 of them, but the next will not be so easy, I am sure.~
 @113  = ~Oh, <CHARNAME>, your wit brings tears to my eyes.  No, really.~
 @114  = ~Can you be serious, <CHARNAME>?  This is an important matter!~
-@115  = ~Of course it is.  But I can't be serious, no--its just not in me, I'm afraid.~
+@115  = ~Of course it is.  But I can't be serious, no--it's just not in me, I'm afraid.~
 @116  = ~If you wish.  I don't know what I'm going to do--see what happens, I suppose.~
 @117  = ~I will kill the other Bhaalspawn, as I have said before.~
 @118  = ~I joke because I care.~
@@ -174,7 +174,7 @@
 @173  = ~No, we...what occurred between Balthazar and I is not your concern.~
 @174  = ~Yes it is.  I need to know whether you have made me another enemy, or if Balthazar is at least willing to work with us for the time being.~
 @175  = ~I'm glad you didn't fight.  You seem to care for him.~
-@176  = ~Okay--lets get going.~
+@176  = ~Okay--let's get going.~
 @177  = ~No, I do not.  I...I cannot help but think there is something afoot, but I also find it hard to believe Balthazar would keep me in the dark.  I'm not sure.  I suppose we shall see.~
 @178  = ~He will help you for the moment, but that may change.  I cannot help but think there is something afoot, but I also find it hard to believe Balthazar would keep me in the dark.  I'm not sure.  I suppose we shall see.~
 @179  = ~He is like my brother.  And yet...I cannot help but think there is something afoot, but I find it hard to believe Balthazar would keep me in the dark.  I'm not sure.  I suppose we shall see.~

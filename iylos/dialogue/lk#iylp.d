@@ -10,7 +10,7 @@ BEGIN LK#IYLP
 
   IF ~~ pickup
     SAY @3
-    IF ~~ DO ~SetGlobal("LK#IylosLeftGood","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftGood","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   // Rejoining

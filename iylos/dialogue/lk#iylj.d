@@ -9,7 +9,7 @@ BEGIN LK#IYLJ
     SAY @0  = @1
     ++ @2 DO ~IncrementGlobal("LK#IylosL_Talks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_1
     ++ @3 DO ~IncrementGlobal("LK#IylosL_Talks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",-1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_2
-    ++ @4 DO ~IncrementGlobal("LK#IylosL_Talks","GLOBAL",1) SetGlobal("LK#IylosPCD1","GLOBAL",2)~ + PCD1_3
+    ++ @4 DO ~IncrementGlobal("LK#IylosL_Talks","GLOBAL",1) SetGlobal("LK#IylosPCD1","GLOBAL",2) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_3
     ++ @5 DO ~IncrementGlobal("LK#IylosL_Talks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",-1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_4
     ++ @6 DO ~IncrementGlobal("LK#IylosL_Talks","GLOBAL",1) IncrementGlobal("LK#IylosHappiness","GLOBAL",1) RealSetGlobalTimer("LK#IylosTalksTimer","GLOBAL",IYLOS_TIMER)~ + PCD1_5
   END
@@ -167,12 +167,12 @@ BEGIN LK#IYLJ
 
   IF ~~ PCD1_412
     SAY @64
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   IF ~~ PCD1_413
     SAY @64
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
 
@@ -280,7 +280,7 @@ BEGIN LK#IYLJ
   IF WEIGHT #-2 ~Global("LK#IylosWhatNextDialogue","GLOBAL",1)~ Whatnext
     SAY @94
     ++ @95 DO ~IncrementGlobal("LK#IylosWhatNextDialogue","GLOBAL",1)~ + Whatnext_1
-    ++ @96 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1) IncrementGlobal("LK#IylosWhatNextDialogue","GLOBAL",1)~ + Whatnext_2
+    ++ @96 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1) IncrementGlobal("LK#IylosWhatNextDialogue","GLOBAL",1)~ + Whatnext_2
     ++ @97 DO ~IncrementGlobal("LK#IylosWhatNextDialogue","GLOBAL",1)~ + Whatnext_3
     ++ @98 DO ~IncrementGlobal("LK#IylosWhatNextDialogue","GLOBAL",1)~ + Whatnext_4
   END
@@ -289,18 +289,18 @@ BEGIN LK#IYLJ
     SAY @99
     ++ @100 + Whatnext_11
     ++ @101 + Whatnext_11
-    ++ @102 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_11
-    ++ @103 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_11
+    ++ @102 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_11
+    ++ @103 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_11
   END
 
   IF ~~ Whatnext_2
     SAY @104 = @105
-    ++ @106 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_21
-    ++ @107 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_22
-    ++ @108 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_21
+    ++ @106 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_21
+    ++ @107 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_22
+    ++ @108 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_21
     ++ @109 + Whatnext_23
-    ++ @110 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_21
-    ++ @111 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_4
+    ++ @110 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_21
+    ++ @111 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_4
   END
 
   IF ~~ Whatnext_3
@@ -319,14 +319,14 @@ BEGIN LK#IYLJ
 
   IF ~~ Whatnext_11
     SAY @120 = @121
-    ++ @122 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~  + Whatnext_111
-    ++ @123 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",-1)~ + Whatnext_112
-    ++ @124 DO ~IncrementGlobal("BLK#IylosHappiness","GLOBAL",1)~  + Whatnext_112
+    ++ @122 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~  + Whatnext_111
+    ++ @123 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",-1)~ + Whatnext_112
+    ++ @124 DO ~IncrementGlobal("LK#IylosHappiness","GLOBAL",1)~  + Whatnext_112
   END
 
   IF ~~ Whatnext_21
     SAY @125 = @126 = @127
-    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoinedParty","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
+    IF ~~ DO ~LeaveParty() SetGlobal("LK#IylosJoined","GLOBAL",0) SetGlobal("LK#IylosLeftUnhappy","GLOBAL",1) EscapeAreaMove("AR5500",958,1567,5)~ EXIT
   END
 
   IF ~~ Whatnext_22
@@ -413,13 +413,13 @@ APPEND ~LK#IYLJ~
   END
 
 // Scenery Interjection, Watcher's Keep
-  IF WEIGHT #-2 ~AreaCheck("AR3000") Global("LK#IylosWatchers1","GLOBAL",1)~ LK#IylosWatchersComment
+  IF WEIGHT #-2 ~AreaCheck("AR3000") Global("LK#IylosWatchers1","GLOBAL",1) RealGlobalTimerExpired("LK#IylosWatchers1Timer","GLOBAL")~ LK#IylosWatchersComment
     SAY @158 = @159
     IF ~~ DO ~IncrementGlobal("LK#IylosWatchers1","GLOBAL",1)~ EXIT
   END
 
 // After Watcher's Keep
-  IF WEIGHT #-2 ~Global("LK#IylosWatchers6","GLOBAL",1)~ LK#IylosWatchers2
+  IF WEIGHT #-2 ~AreaCheck("AR3000") Global("LK#IylosWatchers6","GLOBAL",1) RealGlobalTimerExpired("LK#IylosWatchers6Timer","GLOBAL")~ LK#IylosWatchers2
     SAY @160 = @161
     IF ~~ DO ~IncrementGlobal("LK#IylosWatchers6","GLOBAL",1)~ EXIT
   END

@@ -5,7 +5,7 @@ IF
     InParty("Imoen2")
     !Dead("Imoen2")
     !StateCheck("Imoen2",CD_STATE_NOTVALID)
-    GlobalGT("LK#IylosImoen","GLOBAL",3)
+    GlobalGT("LK#IylosImoen","GLOBAL",2)
     Global("LK#IylosImmyTalkCheck","GLOBAL",0)
     !AreaType(DUNGEON)
     CombatCounter(0)
@@ -18,7 +18,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosImmyTalkTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosImmyTalkTimer","GLOBAL")
     InParty("Iylos") 
     !Dead("Iylos")
     InParty("Imoen2")
@@ -36,7 +36,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosImmyTalkTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosImmyTalkTimer","GLOBAL")
     InParty("Iylos") 
     !Dead("Iylos")
     InParty("Imoen2")
@@ -50,5 +50,5 @@ IF
 THEN
   RESPONSE #100
     MoveToObject(Player1)
-    Interact(Player1)
+    StartDialogueNoSet(Player1)
 END

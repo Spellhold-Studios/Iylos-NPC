@@ -4,18 +4,18 @@
 IF
     See(Player1)
     NumTimesTalkedTo(0)
-    Global("LK#IylosJoinDialogue","GLOBAL",0)
+    Global("LK#IylosJoinPending","GLOBAL",0)
 THEN
   RESPONSE #100
-    RealSetGlobalTimer("LK#IylosJoinDialogue","GLOBAL",60)
-    SetGlobal("LK#IylosJoinDialogue","GLOBAL",1)
+    RealSetGlobalTimer("LK#IylosJoinDialogue","GLOBAL",30)
+    SetGlobal("LK#IylosJoinPending","GLOBAL",1)
 END
 
 IF
     RealGlobalTimerExpired("LK#IylosJoinDialogue","GLOBAL")
     See(Player1)
     NumTimesTalkedTo(0)
-    Global("LK#IylosJoinDialogue","GLOBAL",1)
+    Global("LK#IylosJoinPending","GLOBAL",1)
 THEN
   RESPONSE #100
     PlaySong(0)
@@ -237,7 +237,7 @@ END
 
 IF
     Global("LK#IylosWhatCheck","GLOBAL",1)
-    GlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
     OR(2)
       Dead("Abazigal1")
       Dead("Sendai")
@@ -255,7 +255,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWhatNextTimer","GLOBAL")
     !AreaType(DUNGEON)
     !StateCheck(Player1,CD_STATE_NOTVALID)
     !StateCheck("Iylos",CD_STATE_NOTVALID)
@@ -323,7 +323,7 @@ THEN
 END
     
 IF 
-    GlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
     !StateCheck("Iylos",CD_STATE_NOTVALID)
     InParty("Iylos")
     !Dead("Iylos")
@@ -336,7 +336,7 @@ THEN
 END
 
 IF
-    GlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosAmkethranTimer","GLOBAL")
     !StateCheck("Iylos",CD_STATE_NOTVALID)
     InParty("Iylos")
     !Dead("Iylos")
@@ -403,7 +403,7 @@ THEN
 END
     
 IF 
-    GlobalTimerExpired("LK#IylosWatchers1Timer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWatchers1Timer","GLOBAL")
     InParty("Iylos")
     !Dead("Iylos")
     AreaCheck("AR3000")
@@ -449,7 +449,7 @@ IF
     !Dead("Iylos")
     AreaCheck("AR3000")
     Global("LK#IylosWatchers6","GLOBAL",1)
-    GlobalTimerExpired("LK#IylosWatchers6Timer","GLOBAL")
+    RealGlobalTimerExpired("LK#IylosWatchers6Timer","GLOBAL")
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
